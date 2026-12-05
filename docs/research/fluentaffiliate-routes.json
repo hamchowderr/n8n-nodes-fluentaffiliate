@@ -1,0 +1,698 @@
+[
+	{
+		"m": "GET",
+		"p": "/affiliates",
+		"module": "affiliates",
+		"pro": false
+	},
+	{
+		"m": "POST",
+		"p": "/affiliates",
+		"module": "affiliates",
+		"pro": false
+	},
+	{
+		"m": "GET",
+		"p": "/affiliates/export",
+		"module": "affiliates",
+		"pro": false
+	},
+	{
+		"m": "DELETE",
+		"p": "/affiliates/{id}",
+		"module": "affiliates",
+		"pro": false
+	},
+	{
+		"m": "GET",
+		"p": "/affiliates/{id}",
+		"module": "affiliates",
+		"pro": false
+	},
+	{
+		"m": "PATCH",
+		"p": "/affiliates/{id}",
+		"module": "affiliates",
+		"pro": false
+	},
+	{
+		"m": "GET",
+		"p": "/affiliates/{id}/crm-contact",
+		"module": "affiliates",
+		"pro": false
+	},
+	{
+		"m": "POST",
+		"p": "/affiliates/{id}/crm-contact/lists",
+		"module": "affiliates",
+		"pro": false
+	},
+	{
+		"m": "POST",
+		"p": "/affiliates/{id}/crm-contact/tags",
+		"module": "affiliates",
+		"pro": false
+	},
+	{
+		"m": "GET",
+		"p": "/affiliates/{id}/crm-options",
+		"module": "affiliates",
+		"pro": false
+	},
+	{
+		"m": "GET",
+		"p": "/affiliates/{id}/customers",
+		"module": "affiliates",
+		"pro": false
+	},
+	{
+		"m": "POST",
+		"p": "/affiliates/{id}/customers/link",
+		"module": "affiliates",
+		"pro": true
+	},
+	{
+		"m": "GET",
+		"p": "/affiliates/{id}/customers/search",
+		"module": "affiliates",
+		"pro": true
+	},
+	{
+		"m": "DELETE",
+		"p": "/affiliates/{id}/customers/{customerId}",
+		"module": "affiliates",
+		"pro": true
+	},
+	{
+		"m": "GET",
+		"p": "/affiliates/{id}/referrals",
+		"module": "affiliates",
+		"pro": false
+	},
+	{
+		"m": "GET",
+		"p": "/affiliates/{id}/statistics",
+		"module": "affiliates",
+		"pro": false
+	},
+	{
+		"m": "GET",
+		"p": "/affiliates/{id}/stats",
+		"module": "affiliates",
+		"pro": false
+	},
+	{
+		"m": "PATCH",
+		"p": "/affiliates/{id}/status",
+		"module": "affiliates",
+		"pro": false
+	},
+	{
+		"m": "GET",
+		"p": "/affiliates/{id}/transactions",
+		"module": "affiliates",
+		"pro": false
+	},
+	{
+		"m": "GET",
+		"p": "/affiliates/{id}/visits",
+		"module": "affiliates",
+		"pro": false
+	},
+	{
+		"m": "GET",
+		"p": "/payouts",
+		"module": "payouts",
+		"pro": false
+	},
+	{
+		"m": "POST",
+		"p": "/payouts/process-payout",
+		"module": "payouts",
+		"pro": false
+	},
+	{
+		"m": "POST",
+		"p": "/payouts/validate-payout-config",
+		"module": "payouts",
+		"pro": false
+	},
+	{
+		"m": "GET",
+		"p": "/payouts/{id}",
+		"module": "payouts",
+		"pro": false
+	},
+	{
+		"m": "PATCH",
+		"p": "/payouts/{id}",
+		"module": "payouts",
+		"pro": false
+	},
+	{
+		"m": "POST",
+		"p": "/payouts/{id}/paypal-batch",
+		"module": "payouts",
+		"pro": true
+	},
+	{
+		"m": "POST",
+		"p": "/payouts/{id}/paypal-not-sent",
+		"module": "payouts",
+		"pro": true
+	},
+	{
+		"m": "POST",
+		"p": "/payouts/{id}/paypal-send",
+		"module": "payouts",
+		"pro": false
+	},
+	{
+		"m": "POST",
+		"p": "/payouts/{id}/paypal-sync",
+		"module": "payouts",
+		"pro": true
+	},
+	{
+		"m": "GET",
+		"p": "/payouts/{id}/referrals",
+		"module": "payouts",
+		"pro": false
+	},
+	{
+		"m": "GET",
+		"p": "/payouts/{id}/transactions",
+		"module": "payouts",
+		"pro": false
+	},
+	{
+		"m": "GET",
+		"p": "/payouts/{id}/transactions-export",
+		"module": "payouts",
+		"pro": false
+	},
+	{
+		"m": "PATCH",
+		"p": "/payouts/{id}/transactions/bulk-action",
+		"module": "payouts",
+		"pro": false
+	},
+	{
+		"m": "DELETE",
+		"p": "/payouts/{id}/transactions/{transaction_id}",
+		"module": "payouts",
+		"pro": false
+	},
+	{
+		"m": "PATCH",
+		"p": "/payouts/{id}/transactions/{transaction_id}",
+		"module": "payouts",
+		"pro": false
+	},
+	{
+		"m": "GET",
+		"p": "/portal/bootstrap",
+		"module": "portal",
+		"pro": false
+	},
+	{
+		"m": "GET",
+		"p": "/portal/creatives",
+		"module": "creatives",
+		"pro": true
+	},
+	{
+		"m": "GET",
+		"p": "/portal/referrals",
+		"module": "portal",
+		"pro": false
+	},
+	{
+		"m": "GET",
+		"p": "/portal/settings",
+		"module": "portal",
+		"pro": false
+	},
+	{
+		"m": "POST",
+		"p": "/portal/settings",
+		"module": "portal",
+		"pro": false
+	},
+	{
+		"m": "GET",
+		"p": "/portal/stats",
+		"module": "portal",
+		"pro": false
+	},
+	{
+		"m": "GET",
+		"p": "/portal/transactions",
+		"module": "portal",
+		"pro": false
+	},
+	{
+		"m": "GET",
+		"p": "/portal/visits",
+		"module": "portal",
+		"pro": false
+	},
+	{
+		"m": "GET",
+		"p": "/referrals",
+		"module": "referrals",
+		"pro": false
+	},
+	{
+		"m": "POST",
+		"p": "/referrals",
+		"module": "referrals",
+		"pro": false
+	},
+	{
+		"m": "GET",
+		"p": "/referrals/export",
+		"module": "referrals",
+		"pro": false
+	},
+	{
+		"m": "DELETE",
+		"p": "/referrals/{id}",
+		"module": "referrals",
+		"pro": false
+	},
+	{
+		"m": "GET",
+		"p": "/referrals/{id}",
+		"module": "referrals",
+		"pro": false
+	},
+	{
+		"m": "PATCH",
+		"p": "/referrals/{id}",
+		"module": "referrals",
+		"pro": false
+	},
+	{
+		"m": "GET",
+		"p": "/reports/dashboard-chart-stats",
+		"module": "reports",
+		"pro": false
+	},
+	{
+		"m": "GET",
+		"p": "/reports/dashboard-stats",
+		"module": "reports",
+		"pro": false
+	},
+	{
+		"m": "POST",
+		"p": "/settings/addons/install",
+		"module": "settings",
+		"pro": false
+	},
+	{
+		"m": "GET",
+		"p": "/settings/captcha",
+		"module": "settings",
+		"pro": true
+	},
+	{
+		"m": "POST",
+		"p": "/settings/captcha",
+		"module": "settings",
+		"pro": true
+	},
+	{
+		"m": "POST",
+		"p": "/settings/captcha/validate",
+		"module": "settings",
+		"pro": true
+	},
+	{
+		"m": "GET",
+		"p": "/settings/connected-sites-config",
+		"module": "connected-sites",
+		"pro": true
+	},
+	{
+		"m": "PATCH",
+		"p": "/settings/connected-sites-config",
+		"module": "connected-sites",
+		"pro": true
+	},
+	{
+		"m": "POST",
+		"p": "/settings/connected-sites-config/disconnect",
+		"module": "connected-sites",
+		"pro": true
+	},
+	{
+		"m": "POST",
+		"p": "/settings/connected-sites-config/issue",
+		"module": "connected-sites",
+		"pro": true
+	},
+	{
+		"m": "PATCH",
+		"p": "/settings/connected-sites-config/update",
+		"module": "connected-sites",
+		"pro": true
+	},
+	{
+		"m": "POST",
+		"p": "/settings/create-page",
+		"module": "settings",
+		"pro": false
+	},
+	{
+		"m": "GET",
+		"p": "/settings/creatives",
+		"module": "creatives",
+		"pro": true
+	},
+	{
+		"m": "POST",
+		"p": "/settings/creatives",
+		"module": "creatives",
+		"pro": true
+	},
+	{
+		"m": "DELETE",
+		"p": "/settings/creatives/{id}",
+		"module": "creatives",
+		"pro": true
+	},
+	{
+		"m": "GET",
+		"p": "/settings/creatives/{id}",
+		"module": "creatives",
+		"pro": true
+	},
+	{
+		"m": "PATCH",
+		"p": "/settings/creatives/{id}",
+		"module": "creatives",
+		"pro": true
+	},
+	{
+		"m": "GET",
+		"p": "/settings/email-config",
+		"module": "settings",
+		"pro": false
+	},
+	{
+		"m": "POST",
+		"p": "/settings/email-config",
+		"module": "settings",
+		"pro": false
+	},
+	{
+		"m": "GET",
+		"p": "/settings/email-config/emails",
+		"module": "settings",
+		"pro": false
+	},
+	{
+		"m": "PATCH",
+		"p": "/settings/email-config/emails",
+		"module": "settings",
+		"pro": false
+	},
+	{
+		"m": "GET",
+		"p": "/settings/features",
+		"module": "settings",
+		"pro": false
+	},
+	{
+		"m": "GET",
+		"p": "/settings/features/{feature_key}",
+		"module": "settings",
+		"pro": false
+	},
+	{
+		"m": "POST",
+		"p": "/settings/features/{feature_key}",
+		"module": "settings",
+		"pro": false
+	},
+	{
+		"m": "GET",
+		"p": "/settings/groups",
+		"module": "groups",
+		"pro": true
+	},
+	{
+		"m": "POST",
+		"p": "/settings/groups",
+		"module": "groups",
+		"pro": true
+	},
+	{
+		"m": "DELETE",
+		"p": "/settings/groups/{id}",
+		"module": "groups",
+		"pro": true
+	},
+	{
+		"m": "GET",
+		"p": "/settings/groups/{id}",
+		"module": "groups",
+		"pro": true
+	},
+	{
+		"m": "PATCH",
+		"p": "/settings/groups/{id}",
+		"module": "groups",
+		"pro": true
+	},
+	{
+		"m": "GET",
+		"p": "/settings/groups/{id}/affiliates",
+		"module": "groups",
+		"pro": true
+	},
+	{
+		"m": "GET",
+		"p": "/settings/groups/{id}/overview",
+		"module": "groups",
+		"pro": true
+	},
+	{
+		"m": "GET",
+		"p": "/settings/groups/{id}/statistics",
+		"module": "groups",
+		"pro": true
+	},
+	{
+		"m": "GET",
+		"p": "/settings/integration/config",
+		"module": "settings",
+		"pro": false
+	},
+	{
+		"m": "POST",
+		"p": "/settings/integration/config",
+		"module": "settings",
+		"pro": false
+	},
+	{
+		"m": "GET",
+		"p": "/settings/integration/product_cat_options",
+		"module": "settings",
+		"pro": false
+	},
+	{
+		"m": "POST",
+		"p": "/settings/integration/update-status",
+		"module": "settings",
+		"pro": false
+	},
+	{
+		"m": "GET",
+		"p": "/settings/integrations",
+		"module": "settings",
+		"pro": false
+	},
+	{
+		"m": "DELETE",
+		"p": "/settings/license",
+		"module": "license",
+		"pro": true
+	},
+	{
+		"m": "GET",
+		"p": "/settings/license",
+		"module": "license",
+		"pro": true
+	},
+	{
+		"m": "POST",
+		"p": "/settings/license",
+		"module": "license",
+		"pro": true
+	},
+	{
+		"m": "GET",
+		"p": "/settings/managers",
+		"module": "settings",
+		"pro": true
+	},
+	{
+		"m": "POST",
+		"p": "/settings/managers",
+		"module": "settings",
+		"pro": true
+	},
+	{
+		"m": "DELETE",
+		"p": "/settings/managers/{id}",
+		"module": "settings",
+		"pro": true
+	},
+	{
+		"m": "GET",
+		"p": "/settings/mcp",
+		"module": "mcp",
+		"pro": false
+	},
+	{
+		"m": "POST",
+		"p": "/settings/mcp",
+		"module": "mcp",
+		"pro": false
+	},
+	{
+		"m": "POST",
+		"p": "/settings/mcp/enable-hub",
+		"module": "mcp",
+		"pro": false
+	},
+	{
+		"m": "POST",
+		"p": "/settings/mcp/install-toolkit",
+		"module": "mcp",
+		"pro": true
+	},
+	{
+		"m": "GET",
+		"p": "/settings/migrations",
+		"module": "settings",
+		"pro": false
+	},
+	{
+		"m": "POST",
+		"p": "/settings/migrations/start",
+		"module": "settings",
+		"pro": false
+	},
+	{
+		"m": "GET",
+		"p": "/settings/migrations/statistics",
+		"module": "settings",
+		"pro": false
+	},
+	{
+		"m": "GET",
+		"p": "/settings/migrations/status",
+		"module": "settings",
+		"pro": false
+	},
+	{
+		"m": "POST",
+		"p": "/settings/migrations/wipe",
+		"module": "settings",
+		"pro": false
+	},
+	{
+		"m": "GET",
+		"p": "/settings/options/affiliate-groups",
+		"module": "settings",
+		"pro": true
+	},
+	{
+		"m": "GET",
+		"p": "/settings/options/affiliates",
+		"module": "settings",
+		"pro": false
+	},
+	{
+		"m": "GET",
+		"p": "/settings/options/users",
+		"module": "settings",
+		"pro": false
+	},
+	{
+		"m": "GET",
+		"p": "/settings/pages",
+		"module": "settings",
+		"pro": false
+	},
+	{
+		"m": "DELETE",
+		"p": "/settings/paypal-payouts",
+		"module": "settings",
+		"pro": true
+	},
+	{
+		"m": "GET",
+		"p": "/settings/paypal-payouts",
+		"module": "settings",
+		"pro": true
+	},
+	{
+		"m": "POST",
+		"p": "/settings/paypal-payouts",
+		"module": "settings",
+		"pro": false
+	},
+	{
+		"m": "POST",
+		"p": "/settings/paypal-payouts/test",
+		"module": "settings",
+		"pro": true
+	},
+	{
+		"m": "POST",
+		"p": "/settings/paypal-payouts/webhook",
+		"module": "settings",
+		"pro": true
+	},
+	{
+		"m": "GET",
+		"p": "/settings/referral-config",
+		"module": "settings",
+		"pro": false
+	},
+	{
+		"m": "POST",
+		"p": "/settings/referral-config",
+		"module": "settings",
+		"pro": false
+	},
+	{
+		"m": "GET",
+		"p": "/settings/registration-fields",
+		"module": "settings",
+		"pro": false
+	},
+	{
+		"m": "POST",
+		"p": "/settings/registration-fields",
+		"module": "settings",
+		"pro": true
+	},
+	{
+		"m": "GET",
+		"p": "/visits",
+		"module": "visits",
+		"pro": false
+	},
+	{
+		"m": "GET",
+		"p": "/visits/export",
+		"module": "visits",
+		"pro": false
+	}
+]
