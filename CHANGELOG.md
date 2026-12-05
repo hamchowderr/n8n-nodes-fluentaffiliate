@@ -3,4 +3,4 @@
 ## Unreleased
 
 - FluentAffiliate API credential: application password, plain-permalink sites, method override.
-- FluentAffiliate node: Affiliate resource (Create, Delete, Get, Get Many, Update, Update Status, Get Stats, Get Chart Stats, Get Referrals, Get Visits, Get Payout Transactions, Get Customers) and Report resource (Get Stats, Get Chart Stats).
+- FluentAffiliate node: Affiliate resource (Create, Delete, Get, Get Many, Update, Update Status, Get Stats, Get Chart Stats, Get Referrals, Get Visits, Get Payout Transactions, Get Customers), Referral resource (Create, Delete, Get, Get Many, Update) and Report resource (Get Stats, Get Chart Stats).

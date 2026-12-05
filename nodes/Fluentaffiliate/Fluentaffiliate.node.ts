@@ -5,6 +5,7 @@ import {
 	affiliateListOutputFields,
 	affiliateOperations,
 } from './resources/affiliate';
+import { referralFields, referralOperations } from './resources/referral';
 import { reportFields, reportOperations } from './resources/report';
 
 export class Fluentaffiliate implements INodeType {
@@ -18,7 +19,7 @@ export class Fluentaffiliate implements INodeType {
 		group: ['transform'],
 		version: 1,
 		subtitle: '={{$parameter["operation"] + ": " + $parameter["resource"]}}',
-		description: 'Manage affiliates and read affiliate program reports in FluentAffiliate',
+		description: 'Manage affiliates and referrals and read affiliate program reports in FluentAffiliate',
 		defaults: {
 			name: 'FluentAffiliate',
 		},
@@ -43,6 +44,7 @@ export class Fluentaffiliate implements INodeType {
 				noDataExpression: true,
 				options: [
 					{ name: 'Affiliate', value: 'affiliate' },
+					{ name: 'Referral', value: 'referral' },
 					{ name: 'Report', value: 'report' },
 				],
 				default: 'affiliate',
@@ -50,6 +52,8 @@ export class Fluentaffiliate implements INodeType {
 			affiliateOperations,
 			...affiliateFields,
 			...affiliateListOutputFields,
+			referralOperations,
+			...referralFields,
 			reportOperations,
 			...reportFields,
 		],
