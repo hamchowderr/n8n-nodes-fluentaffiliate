@@ -79,6 +79,7 @@ Pro, later (issue fluentaffiliate-4nq): Affiliate Group, Creative, lifetime cust
 - Referrals 1–6 (manual): 1 unpaid 12.50 and 2 pending 30 (affiliate 1); 3 unpaid 45 and 4 rejected opt-in (affiliate 2); 5 and 6 (affiliate 5) in payout 1.
 - Visits 1–3 for affiliates 1, 2 and 5 (UTM newsletter/email).
 - Payout 1 "Lab payout November" (processing, affiliate 5, 17.00).
+- Added by the live node test (2026-12-05): affiliate 6 Rita Refund (WP user 10, active, 10%); referral 7 (affiliate 6, 20, paid in payout 2) and referrals 10, 11 (affiliate 6, unpaid, trigger test); payout 2 "Lab payout December" (all paid). WP user 11 Carl Cancel was made an affiliate and deleted again by the test, so it stays free for Create Affiliate checks.
 - Infisical prod `/n8n-nodes-fluentaffiliate`: WP_URL, WP_USER, WP_APP_PASSWORD (application password "n8n-nodes-fluentaffiliate" on the lab admin).
 
 ## 8. Open items

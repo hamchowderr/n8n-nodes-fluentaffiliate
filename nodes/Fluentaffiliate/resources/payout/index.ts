@@ -1,6 +1,7 @@
 import type { INodeProperties } from 'n8n-workflow';
 import { affiliateLocator, payoutLocator, SORT_DIRECTION_OPTIONS } from '../../shared/descriptions';
 import { REFERRAL_ALL_FIELDS, REFERRAL_SIMPLE_FIELDS } from '../../shared/fields';
+import { DAY_VALUE } from '../../shared/stats';
 import {
 	getManyFields,
 	operationRouting,
@@ -208,11 +209,10 @@ export const payoutFields: INodeProperties[] = [
 			{
 				displayName: 'End Date',
 				name: 'endDate',
-				description: 'Include referrals up to this day, as YYYY-MM-DD. Default: now.',
-				type: 'string',
+				description: 'Include referrals up to this day. Default: now.',
+				type: 'dateTime',
 				default: '',
-				placeholder: 'e.g. 2026-11-30',
-				routing: config('end_date'),
+				routing: config('end_date', DAY_VALUE),
 			},
 			{
 				displayName: 'Ignore Holding Period',
@@ -235,11 +235,10 @@ export const payoutFields: INodeProperties[] = [
 			{
 				displayName: 'Start Date',
 				name: 'startDate',
-				description: 'Include referrals from this day, as YYYY-MM-DD. Default: all unpaid referrals.',
-				type: 'string',
+				description: 'Include referrals from this day. Default: all unpaid referrals.',
+				type: 'dateTime',
 				default: '',
-				placeholder: 'e.g. 2026-11-01',
-				routing: config('start_date'),
+				routing: config('start_date', DAY_VALUE),
 			},
 		],
 	},
