@@ -1,6 +1,6 @@
 import type { IN8nHttpFullResponse, INodeExecutionData } from 'n8n-workflow';
 import { describe, expect, it } from 'vitest';
-import { chartToRows, flattenStats } from '../nodes/Fluentaffiliate/resources/report';
+import { chartToRows, flattenStats } from '../nodes/Fluentaffiliate/shared/stats';
 import { context } from './helpers';
 
 const response = { statusCode: 200, headers: {}, body: {} } as IN8nHttpFullResponse;

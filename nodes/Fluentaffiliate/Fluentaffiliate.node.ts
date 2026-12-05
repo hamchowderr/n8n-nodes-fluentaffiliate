@@ -1,5 +1,10 @@
 import { NodeConnectionTypes, type INodeType, type INodeTypeDescription } from 'n8n-workflow';
 import { listSearch } from './listSearch';
+import {
+	affiliateFields,
+	affiliateListOutputFields,
+	affiliateOperations,
+} from './resources/affiliate';
 import { reportFields, reportOperations } from './resources/report';
 
 export class Fluentaffiliate implements INodeType {
@@ -13,7 +18,7 @@ export class Fluentaffiliate implements INodeType {
 		group: ['transform'],
 		version: 1,
 		subtitle: '={{$parameter["operation"] + ": " + $parameter["resource"]}}',
-		description: 'Read affiliate program reports in FluentAffiliate',
+		description: 'Manage affiliates and read affiliate program reports in FluentAffiliate',
 		defaults: {
 			name: 'FluentAffiliate',
 		},
@@ -36,9 +41,15 @@ export class Fluentaffiliate implements INodeType {
 				name: 'resource',
 				type: 'options',
 				noDataExpression: true,
-				options: [{ name: 'Report', value: 'report' }],
-				default: 'report',
+				options: [
+					{ name: 'Affiliate', value: 'affiliate' },
+					{ name: 'Report', value: 'report' },
+				],
+				default: 'affiliate',
 			},
+			affiliateOperations,
+			...affiliateFields,
+			...affiliateListOutputFields,
 			reportOperations,
 			...reportFields,
 		],
