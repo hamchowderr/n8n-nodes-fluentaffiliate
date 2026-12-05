@@ -17,11 +17,11 @@ export const payoutTransactionOperations: INodeProperties = {
 			value: 'delete',
 			action: 'Delete payout transaction',
 			description:
-				"Take one affiliate's payment out of a payout; its referrals go back to unpaid. Refused once it is paid. Returns the payout.",
+				"Take one affiliate's payment out of a payout; its referrals go back to unpaid. Refused once it is paid.",
 			routing: operationRouting({
 				method: 'DELETE',
 				path: '/payouts/{payoutId}/transactions/{transactionId}',
-				rootProperty: 'payout',
+				deleted: true,
 			}),
 		},
 		{
