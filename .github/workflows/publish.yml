@@ -125,17 +125,26 @@ jobs:
           npm run lint
           npm run build
 
-      - name: Stage on npm
+      - name: Publish on npm (staged; direct on the first release)
         # Trusted Publishing (OIDC, no token). The npm trusted publisher for
         # this package allows only `npm stage publish`, so every version waits
         # on npmjs.com until a maintainer approves it with 2FA (Staged Packages
         # tab in account settings). Provenance is added automatically.
         # Staged publishing needs npm 11.15.0 or later.
+        # A trusted publisher can only be added once the package exists, so
+        # the first release uses a one-time NPM_TOKEN repo secret and publishes
+        # directly. Delete NPM_TOKEN after the trusted publisher is added.
         run: |
           npm install -g npm@^11.15.0
-          npm stage publish
+          if [ -n "$NPM_TOKEN" ]; then
+            npm config set //registry.npmjs.org/:_authToken "$NPM_TOKEN"
+            npm publish --provenance --access public
+          else
+            npm stage publish
+          fi
         env:
           RELEASE_MODE: 'true'
+          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
 
   tag:
     name: Tag the release
