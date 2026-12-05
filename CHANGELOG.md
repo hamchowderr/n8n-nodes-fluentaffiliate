@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.2 (2026-12-05)
+
+- The FluentAffiliate logo now fills its tile in the editor, instead of showing as a small blue square.
+
 ## 0.1.1 (2026-12-05)
 
 - Credential and node documentation links now open the README's Credentials section.
