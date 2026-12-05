@@ -371,3 +371,25 @@ export function parameterToBody(name: string, property: string): PreSendAction {
 		};
 	};
 }
+
+/**
+ * preSend factory: puts an optional parameter's value (a resource locator's
+ * extracted value, or a plain value) into the query string under `property`,
+ * and sends nothing when it is empty.
+ */
+export function optionalParameterToQuery(name: string, property: string): PreSendAction {
+	return async function (
+		this: IExecuteSingleFunctions,
+		requestOptions: IHttpRequestOptions,
+	): Promise<IHttpRequestOptions> {
+		const value = this.getNodeParameter(name, '', { extractValue: true });
+		if (value === '' || value === undefined || value === null) return requestOptions;
+		return {
+			...requestOptions,
+			qs: {
+				...((requestOptions.qs as IDataObject) ?? {}),
+				[property]: decodeURIComponent(await resolveIdParameter.call(this, name)),
+			},
+		};
+	};
+}

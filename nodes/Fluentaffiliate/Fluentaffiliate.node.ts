@@ -5,6 +5,11 @@ import {
 	affiliateListOutputFields,
 	affiliateOperations,
 } from './resources/affiliate';
+import { payoutFields, payoutOperations } from './resources/payout';
+import {
+	payoutTransactionFields,
+	payoutTransactionOperations,
+} from './resources/payoutTransaction';
 import { referralFields, referralOperations } from './resources/referral';
 import { reportFields, reportOperations } from './resources/report';
 import { visitFields, visitOperations } from './resources/visit';
@@ -20,7 +25,7 @@ export class Fluentaffiliate implements INodeType {
 		group: ['transform'],
 		version: 1,
 		subtitle: '={{$parameter["operation"] + ": " + $parameter["resource"]}}',
-		description: 'Manage affiliates and referrals, read visits and affiliate program reports in FluentAffiliate',
+		description: 'Manage affiliates, referrals and payouts, and read visits and reports in FluentAffiliate',
 		defaults: {
 			name: 'FluentAffiliate',
 		},
@@ -45,6 +50,8 @@ export class Fluentaffiliate implements INodeType {
 				noDataExpression: true,
 				options: [
 					{ name: 'Affiliate', value: 'affiliate' },
+					{ name: 'Payout', value: 'payout' },
+					{ name: 'Payout Transaction', value: 'payoutTransaction' },
 					{ name: 'Referral', value: 'referral' },
 					{ name: 'Report', value: 'report' },
 					{ name: 'Visit', value: 'visit' },
@@ -54,6 +61,10 @@ export class Fluentaffiliate implements INodeType {
 			affiliateOperations,
 			...affiliateFields,
 			...affiliateListOutputFields,
+			payoutOperations,
+			...payoutFields,
+			payoutTransactionOperations,
+			...payoutTransactionFields,
 			referralOperations,
 			...referralFields,
 			reportOperations,
