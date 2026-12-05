@@ -53,31 +53,32 @@ export const chartToRows: PostReceiveAction = async function (
 	});
 };
 
-/** 'Start Date' and 'End Date' (YYYY-MM-DD) for the chart routes; empty means FluentAffiliate's default, the last 30 days. */
+/** Sends a date picker value (or any ISO 8601 string) as the YYYY-MM-DD day FluentAffiliate takes. */
+export const DAY_VALUE = '={{ $value ? String($value).slice(0, 10) : undefined }}';
+
+/** 'Start Date' and 'End Date' for the chart routes; empty means FluentAffiliate's default, the last 30 days. */
 export function dateRangeFields(show: NonNullable<IDisplayOptions['show']>): INodeProperties[] {
 	return [
 		{
 			displayName: 'Start Date',
 			name: 'startDate',
-			description: 'The first day to count, as YYYY-MM-DD. Leave empty for 30 days ago.',
-			type: 'string',
+			description: 'The first day to count. Leave empty for 30 days ago.',
+			type: 'dateTime',
 			default: '',
-			placeholder: 'e.g. 2026-11-01',
 			displayOptions: { show },
 			routing: {
-				send: { type: 'query', property: 'start_date', value: '={{ $value || undefined }}' },
+				send: { type: 'query', property: 'start_date', value: DAY_VALUE },
 			},
 		},
 		{
 			displayName: 'End Date',
 			name: 'endDate',
-			description: 'The last day to count, as YYYY-MM-DD. Leave empty for today.',
-			type: 'string',
+			description: 'The last day to count. Leave empty for today.',
+			type: 'dateTime',
 			default: '',
-			placeholder: 'e.g. 2026-11-30',
 			displayOptions: { show },
 			routing: {
-				send: { type: 'query', property: 'end_date', value: '={{ $value || undefined }}' },
+				send: { type: 'query', property: 'end_date', value: DAY_VALUE },
 			},
 		},
 	];
