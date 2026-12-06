@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.2.0 (2026-12-06)
+
+The node now covers every route of the free FluentAffiliate REST API (74 operations).
+
+- Affiliate: Export, Get CRM Contact, Get CRM Options, Set CRM Lists, Set CRM Tags.
+- Referral, Visit and Payout Transaction: Export. Payout Transaction: Export Payout File (PayPal format).
+- New resource My Affiliate Account: Get Overview, Get Payout Transactions, Get Referrals, Get Settings, Get Stats, Get Visits, Update Settings.
+- New resource Setting: email, MCP and referral settings, registration fields, Enable MCP Hub, Install Add-On.
+- New resources Email Notification, Feature, Page and Lookup.
+- New resources Integration (Get, Get Many, Get Product Options, Update, Update Status) and Migration (Get Many, Get Statistics, Start, Run Next Step, Wipe All Data).
+
 ## 0.1.2 (2026-12-05)
 
 - The FluentAffiliate logo now fills its tile in the editor, instead of showing as a small blue square.

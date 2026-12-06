@@ -104,3 +104,19 @@ describe('node description', () => {
 		}
 	});
 });
+
+describe('free API coverage', () => {
+	it('has an operation for every free FluentAffiliate route', () => {
+		const covered = new Set(
+			rows.map(
+				(row) =>
+					`${String(row.option.routing?.request?.method)} ${normalise(String(row.option.routing?.request?.url))}`,
+			),
+		);
+		const missing = routes
+			.filter((route) => !route.pro)
+			.map((route) => `${route.m} ${normalise(route.p)}`)
+			.filter((key) => !covered.has(key));
+		expect(missing).toEqual([]);
+	});
+});

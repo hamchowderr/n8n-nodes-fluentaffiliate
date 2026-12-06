@@ -33,7 +33,7 @@
 
 Two nodes and one credential:
 
-- **FluentAffiliate** works with affiliates, referrals, visits, payouts, payout transactions and program reports. It does what the WordPress user behind the credential can do in FluentAffiliate.
+- **FluentAffiliate** covers every route of the free plugin's REST API: affiliates (with their FluentCRM contact), referrals, visits, payouts, payout transactions, reports and CSV-style exports, your own affiliate account, and the program's settings, email notifications, features, pages, integrations and migrations. It does what the WordPress user behind the credential can do in FluentAffiliate.
 - **FluentAffiliate Trigger** watches for new affiliates, referrals, visits and payouts, and starts your workflow once for each one.
 
 Typical workflows:
@@ -101,7 +101,7 @@ A referral comes in, and the workflow tells the team who earned it.
 
 ## 🎯 Why this node?
 
-- **🧩 Covers the free plugin.** Every operation works on free FluentAffiliate. Pro features (affiliate groups, creatives, PayPal payouts) come later, once they can be tested on a Pro site.
+- **🧩 Covers the whole free plugin.** All 74 operations map to the free plugin's REST routes, and a test fails if a free route is ever left without one. Pro features (affiliate groups, creatives, PayPal payouts) come later, once they can be tested on a Pro site.
 - **🔎 Pick, don't paste IDs.** Affiliates, WordPress users, referrals, payouts and payout transactions come from searchable lists. You can also enter an ID.
 - **📐 Follows the API as documented.** Each operation sends exactly what FluentAffiliate's REST API takes. There are no hidden extra requests, and nothing is worked around. Where the API replaces a whole record on update, the node says so on the field.
 - **⏱️ A trigger that doesn't replay history.** The first check after you activate a workflow only records where to start. Old affiliates and referrals never fire it.
@@ -146,12 +146,20 @@ Follow the [installation guide](https://docs.n8n.io/integrations/community-nodes
 
 | Resource | Operations |
 |---|---|
-| Affiliate | Create, Delete, Get, Get Chart Stats, Get Customers, Get Many, Get Payout Transactions, Get Referrals, Get Stats, Get Visits, Update, Update Status |
+| Affiliate | Create, Delete, Export, Get, Get CRM Contact, Get CRM Options, Get Chart Stats, Get Customers, Get Many, Get Payout Transactions, Get Referrals, Get Stats, Get Visits, Set CRM Lists, Set CRM Tags, Update, Update Status |
+| Email Notification | Get Many, Update |
+| Feature | Get, Get Many, Update |
+| Integration | Get, Get Many, Get Product Options, Update, Update Status |
+| Lookup | Search Affiliates, Search Users |
+| Migration | Get Many, Get Statistics, Run Next Step, Start, Wipe All Data |
+| My Affiliate Account | Get Overview, Get Payout Transactions, Get Referrals, Get Settings, Get Stats, Get Visits, Update Settings |
+| Page | Create, Get Many |
 | Payout | Create, Get, Get Many, Get Referrals, Preview, Update |
-| Payout Transaction | Delete, Get Many, Mark All Paid, Update Status |
-| Referral | Create, Delete, Get, Get Many, Update |
+| Payout Transaction | Delete, Export, Export Payout File, Get Many, Mark All Paid, Update Status |
+| Referral | Create, Delete, Export, Get, Get Many, Update |
 | Report | Get Chart Stats, Get Stats |
-| Visit | Get Many |
+| Setting | Enable MCP Hub, Get Email Settings, Get MCP Settings, Get Referral Settings, Get Registration Fields, Install Add-On, Update Email Settings, Update MCP Settings, Update Referral Settings |
+| Visit | Export, Get Many |
 
 Affiliates, users, referrals, payouts and payout transactions can be picked from a searchable list or entered by ID. Get, Get Many, Create and Update return a simplified record (10 or fewer fields) by default. Set **Output** to **Raw** for the full record, or to **Selected Fields** to choose exactly which fields come back. The ID is always included. Stats come back as one item with a plain number per stat; chart stats as one item per day.
 
@@ -206,6 +214,11 @@ SetEnvIf Authorization "(.*)" HTTP_AUTHORIZATION=$1
 - **Referral status.** You can set a referral to Unpaid, Pending or Rejected. Paid and Processing are set by payouts. Paid referrals, and referrals in a payout, can't be changed or deleted.
 - **Payouts.** Use **Preview** to see who a payout would pay before **Create** builds it. A new payout is Processing; mark each transaction paid with **Payout Transaction › Update Status**, or all of them with **Mark All Paid**. Deleting a transaction puts its referrals back to Unpaid.
 - **Money** is a decimal amount in the site's currency, not cents.
+- **My Affiliate Account** acts as the WordPress user of the credential, who must be an active affiliate. Every other resource needs a FluentAffiliate manager or a WordPress administrator.
+- **Set CRM Tags / Set CRM Lists** replace the affiliate's FluentCRM tags or lists with the IDs you give. They need FluentCRM on the site.
+- **Exports** return up to 5,000 flat rows, one item per row, using the same filters as Get Many.
+- **Update Email Settings** replaces the stored email settings: settings you leave out go back to FluentAffiliate's defaults. **Update Referral Settings** keeps settings you leave out, but always sends **Referral Variable**, because FluentAffiliate clears it when it is missing.
+- **Wipe All Data** permanently deletes every affiliate, referral, visit and payout. It runs only when **Confirmation** is exactly `WIPE ALL DATA`.
 
 ---
 
@@ -215,7 +228,7 @@ SetEnvIf Authorization "(.*)" HTTP_AUTHORIZATION=$1
 - **Do I need to install anything on WordPress?** No. The node uses the REST API that FluentAffiliate already ships and a standard WordPress application password.
 - **Why does the trigger do nothing on its first run?** On purpose. The first poll after activation records where to start, so it doesn't fire for every affiliate or referral you already have. Use **Fetch Test Event** in the editor to get a sample record.
 - **Can it start a workflow the moment something happens?** Not yet. FluentAffiliate has no outgoing webhooks, so the trigger polls. Choose the poll interval in the trigger.
-- **Does it send PayPal payouts?** No. Sending through PayPal is a Pro feature; this node builds payouts and records them as paid.
+- **Does it send PayPal payouts?** No. Sending through PayPal is a Pro feature. This node builds payouts, exports a PayPal payout file (**Payout Transaction › Export Payout File**) and records payouts as paid.
 - **My host blocks DELETE requests. What now?** Turn on **Send PUT, PATCH and DELETE as POST** in the credential.
 
 ---
