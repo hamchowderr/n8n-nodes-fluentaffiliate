@@ -91,7 +91,8 @@ export const settingOperations: INodeProperties = {
 			name: 'Update Referral Settings',
 			value: 'updateReferralSettings',
 			action: 'Update referral settings',
-			description: 'Change referral settings. Settings left out keep their current values.',
+			description:
+				"Change referral settings. Settings left out keep their current values, except 'Referral Variable', which is always sent.",
 			routing: operationRouting({ method: 'POST', path: '/settings/referral-config', rootProperty: 'config' }),
 		},
 	],
@@ -107,6 +108,20 @@ const email = (property: string, value = '={{ $value }}') => ({
 });
 
 export const settingFields: INodeProperties[] = [
+	{
+		// FluentAffiliate 1.8.0 saves an empty referral variable when the request leaves it out,
+		// so the API needs it on every update (verified live and in source, 2026-12-06).
+		displayName: 'Referral Variable',
+		name: 'referralVariable',
+		description:
+			'The query parameter of referral links, such as ref in ?ref=12. Letters, hyphens and underscores only. FluentAffiliate needs it on every update and clears it when it is left out.',
+		type: 'string',
+		required: true,
+		default: 'ref',
+		placeholder: 'e.g. ref',
+		displayOptions: { show: show(['updateReferralSettings']) },
+		routing: referral('referral_variable'),
+	},
 	{
 		displayName: 'Settings',
 		name: 'referralSettings',
@@ -250,15 +265,6 @@ export const settingFields: INodeProperties[] = [
 				],
 				default: 'id',
 				routing: referral('referral_format'),
-			},
-			{
-				displayName: 'Referral Variable',
-				name: 'referralVariable',
-				description: 'The query parameter of referral links. Letters, hyphens and underscores only.',
-				type: 'string',
-				default: 'ref',
-				placeholder: 'e.g. ref',
-				routing: referral('referral_variable'),
 			},
 			{
 				displayName: 'Self-Referral Disabled',
