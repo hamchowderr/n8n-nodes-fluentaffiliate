@@ -10,6 +10,7 @@ import {
 	payoutTransactionFields,
 	payoutTransactionOperations,
 } from './resources/payoutTransaction';
+import { portalFields, portalOperations } from './resources/portal';
 import { referralFields, referralOperations } from './resources/referral';
 import { reportFields, reportOperations } from './resources/report';
 import { visitFields, visitOperations } from './resources/visit';
@@ -50,6 +51,7 @@ export class Fluentaffiliate implements INodeType {
 				noDataExpression: true,
 				options: [
 					{ name: 'Affiliate', value: 'affiliate' },
+					{ name: 'My Affiliate Account', value: 'portal' },
 					{ name: 'Payout', value: 'payout' },
 					{ name: 'Payout Transaction', value: 'payoutTransaction' },
 					{ name: 'Referral', value: 'referral' },
@@ -61,6 +63,8 @@ export class Fluentaffiliate implements INodeType {
 			affiliateOperations,
 			...affiliateFields,
 			...affiliateListOutputFields,
+			portalOperations,
+			...portalFields,
 			payoutOperations,
 			...payoutFields,
 			payoutTransactionOperations,
