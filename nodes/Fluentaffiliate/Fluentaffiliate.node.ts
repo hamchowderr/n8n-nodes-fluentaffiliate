@@ -7,7 +7,9 @@ import {
 } from './resources/affiliate';
 import { emailNotificationFields, emailNotificationOperations } from './resources/emailNotification';
 import { featureFields, featureOperations } from './resources/feature';
+import { integrationFields, integrationOperations } from './resources/integration';
 import { lookupFields, lookupOperations } from './resources/lookup';
+import { migrationFields, migrationOperations } from './resources/migration';
 import { pageFields, pageOperations } from './resources/page';
 import { payoutFields, payoutOperations } from './resources/payout';
 import {
@@ -59,7 +61,9 @@ export class Fluentaffiliate implements INodeType {
 					{ name: 'Affiliate', value: 'affiliate' },
 					{ name: 'Email Notification', value: 'emailNotification' },
 					{ name: 'Feature', value: 'feature' },
+					{ name: 'Integration', value: 'integration' },
 					{ name: 'Lookup', value: 'lookup' },
+					{ name: 'Migration', value: 'migration' },
 					{ name: 'My Affiliate Account', value: 'portal' },
 					{ name: 'Page', value: 'page' },
 					{ name: 'Payout', value: 'payout' },
@@ -78,8 +82,12 @@ export class Fluentaffiliate implements INodeType {
 			...emailNotificationFields,
 			featureOperations,
 			...featureFields,
+			integrationOperations,
+			...integrationFields,
 			lookupOperations,
 			...lookupFields,
+			migrationOperations,
+			...migrationFields,
 			pageOperations,
 			...pageFields,
 			portalOperations,

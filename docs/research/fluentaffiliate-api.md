@@ -58,6 +58,7 @@ Docs mismatches to report to WPManageNinja (wordpress.org forum, one topic):
 
 1. Every request body in the OpenAPI files is an empty object (47 routes).
 2. The referral `status` enum in responses (`pending, approved, rejected, paid`) is not what the plugin uses (`unpaid, pending, rejected, paid, processing, cancelled`).
+3. (Bug, not docs) Update Referral Settings without `referral_variable` saves it as an empty string: `SettingController::saveReferralConfig` runs `preg_replace` on the missing value (1.8.0, seen live 2026-12-06).
 
 ## 6. Resource → operation map
 
@@ -71,6 +72,16 @@ Docs mismatches to report to WPManageNinja (wordpress.org forum, one topic):
 | Report | Get Stats, Get Chart Stats | `/reports...` |
 | Trigger | New Affiliate, New Referral, New Visit, New Payout | lists, by `id` |
 
+Added in 0.2.0 (every free route, test "free API coverage"):
+
+| Resource | Operations | Routes |
+|---|---|---|
+| Affiliate | Export, Get CRM Contact, Get CRM Options, Set CRM Lists, Set CRM Tags | `/affiliates/export`, `/affiliates/{id}/crm-*` |
+| Referral, Visit, Payout Transaction | Export (+ Export Payout File) | `*/export`, `/payouts/{id}/transactions-export`, `/payouts/{id}/export` |
+| My Affiliate Account | Get Overview, Get Payout Transactions, Get Referrals, Get Settings, Get Stats, Get Visits, Update Settings | `/portal/*` |
+| Setting, Email Notification, Feature, Page, Lookup | settings reads and writes | `/settings/*` |
+| Integration, Migration | Get, Get Many, Get Product Options, Update, Update Status; Get Many, Get Statistics, Start, Run Next Step, Wipe All Data | `/settings/integration*`, `/settings/migrations*` |
+
 Pro, later (issue fluentaffiliate-4nq): Affiliate Group, Creative, lifetime customer link/unlink, PayPal payout sending.
 
 ## 7. Lab data (nodes-lab, permanent, 2026-12-05)
@@ -80,6 +91,7 @@ Pro, later (issue fluentaffiliate-4nq): Affiliate Group, Creative, lifetime cust
 - Visits 1–3 for affiliates 1, 2 and 5 (UTM newsletter/email).
 - Payout 1 "Lab payout November" (processing, affiliate 5, 17.00).
 - Added by the live node test (2026-12-05): affiliate 6 Rita Refund (WP user 10, active, 10%); referral 7 (affiliate 6, 20, paid in payout 2) and referrals 10, 11 (affiliate 6, unpaid, trigger test); payout 2 "Lab payout December" (all paid). WP user 11 Carl Cancel was made an affiliate and deleted again by the test, so it stays free for Create Affiliate checks.
+- Added by the 0.2.0 live test (2026-12-06): affiliate 8 = the lab admin (WP user 1, active), so My Affiliate Account can be tested; page 38 "Lab Affiliate Portal". FluentCRM tags/lists were set on an affiliate's contact. Referral variable stays `ref`.
 - Infisical prod `/n8n-nodes-fluentaffiliate`: WP_URL, WP_USER, WP_APP_PASSWORD (application password "n8n-nodes-fluentaffiliate" on the lab admin).
 
 ## 8. Open items

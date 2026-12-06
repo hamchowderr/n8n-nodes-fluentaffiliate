@@ -415,3 +415,18 @@ export const JSON_OBJECT =
 export const jsonBody = (property: string) => ({
 	send: { type: 'body' as const, property, value: JSON_OBJECT },
 });
+
+/**
+ * postReceive factory: returns one item per entry of the object at `path`,
+ * for responses keyed by name (e.g. `integrations.fluent_cart`).
+ */
+export function objectValues(path: string): PostReceiveAction {
+	return async function (
+		this: IExecuteSingleFunctions,
+		items: INodeExecutionData[],
+	): Promise<INodeExecutionData[]> {
+		const value = getPath(items[0]?.json, path);
+		if (!value || typeof value !== 'object') return [];
+		return Object.values(value as IDataObject).map((json) => ({ json: json as IDataObject }));
+	};
+}
