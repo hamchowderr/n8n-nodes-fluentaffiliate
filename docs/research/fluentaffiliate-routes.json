@@ -165,7 +165,7 @@
 		"m": "POST",
 		"p": "/payouts/{id}/paypal-send",
 		"module": "payouts",
-		"pro": false
+		"pro": true
 	},
 	{
 		"m": "POST",
@@ -645,7 +645,7 @@
 		"m": "POST",
 		"p": "/settings/paypal-payouts",
 		"module": "settings",
-		"pro": false
+		"pro": true
 	},
 	{
 		"m": "POST",
