@@ -2,6 +2,7 @@ import type { INodeProperties } from 'n8n-workflow';
 import { affiliateLocator, SORT_DIRECTION_OPTIONS, userLocator } from '../../shared/descriptions';
 import {
 	getManyFields,
+	ID_LIST,
 	operationRouting,
 	outputFields,
 	parameterToBody,
@@ -127,6 +128,14 @@ export const affiliateOperations: INodeProperties = {
 			routing: operationRouting({ method: 'DELETE', path: '/affiliates/{affiliateId}', deleted: true }),
 		},
 		{
+			name: 'Export',
+			value: 'export',
+			action: 'Export affiliates',
+			description:
+				'Get up to 5,000 affiliates in one call, as flat rows for a spreadsheet: name, email, rate, status, earnings, referrals and visits',
+			routing: operationRouting({ method: 'GET', path: '/affiliates/export', rootProperty: 'affiliates' }),
+		},
+		{
 			name: 'Get',
 			value: 'get',
 			action: 'Get affiliate',
@@ -136,6 +145,26 @@ export const affiliateOperations: INodeProperties = {
 				path: '/affiliates/{affiliateId}',
 				rootProperty: 'affiliate',
 				simplifyFields: AFFILIATE_SIMPLE_FIELDS,
+			}),
+		},
+		{
+			name: 'Get CRM Contact',
+			value: 'getCrmContact',
+			action: 'Get CRM contact of affiliate',
+			description:
+				"Get the tags and lists of the affiliate's FluentCRM contact. Needs FluentCRM on the site.",
+			routing: operationRouting({ method: 'GET', path: '/affiliates/{affiliateId}/crm-contact' }),
+		},
+		{
+			name: 'Get CRM Options',
+			value: 'getCrmOptions',
+			action: 'Get CRM tags or lists',
+			description:
+				"List the FluentCRM tags or lists, with their IDs, that 'Set CRM Tags' and 'Set CRM Lists' take. Needs FluentCRM on the site.",
+			routing: operationRouting({
+				method: 'GET',
+				path: '/affiliates/{affiliateId}/crm-options',
+				rootProperty: 'options',
 			}),
 		},
 		{
@@ -222,6 +251,22 @@ export const affiliateOperations: INodeProperties = {
 			}),
 		},
 		{
+			name: 'Set CRM Lists',
+			value: 'setCrmLists',
+			action: 'Set CRM lists of affiliate',
+			description:
+				"Replace the FluentCRM lists of the affiliate's contact with these lists. Lists left out are removed. Needs FluentCRM on the site.",
+			routing: operationRouting({ method: 'POST', path: '/affiliates/{affiliateId}/crm-contact/lists' }),
+		},
+		{
+			name: 'Set CRM Tags',
+			value: 'setCrmTags',
+			action: 'Set CRM tags of affiliate',
+			description:
+				"Replace the FluentCRM tags of the affiliate's contact with these tags. Tags left out are removed. Needs FluentCRM on the site.",
+			routing: operationRouting({ method: 'POST', path: '/affiliates/{affiliateId}/crm-contact/tags' }),
+		},
+		{
 			name: 'Update',
 			value: 'update',
 			action: 'Update affiliate',
@@ -278,15 +323,66 @@ export const affiliateFields: INodeProperties[] = [
 				'delete',
 				'get',
 				'getChartStats',
+				'getCrmContact',
+				'getCrmOptions',
 				'getCustomers',
 				'getReferrals',
 				'getStats',
 				'getTransactions',
 				'getVisits',
+				'setCrmLists',
+				'setCrmTags',
 				'update',
 				'updateStatus',
 			]),
 		},
+	},
+	{
+		displayName: 'Type',
+		name: 'crmOptionType',
+		description: 'Which FluentCRM options to list',
+		type: 'options',
+		options: [
+			{ name: 'Lists', value: 'lists' },
+			{ name: 'Tags', value: 'tags' },
+		],
+		default: 'tags',
+		displayOptions: { show: show(['getCrmOptions']) },
+		routing: { send: { type: 'query', property: 'type' } },
+	},
+	{
+		displayName: 'Search',
+		name: 'crmOptionSearch',
+		description: 'Only options whose title contains this text',
+		type: 'string',
+		default: '',
+		placeholder: 'e.g. Customer',
+		displayOptions: { show: show(['getCrmOptions']) },
+		routing: {
+			send: { type: 'query', property: 'search', value: '={{ $value === "" ? undefined : $value }}' },
+		},
+	},
+	{
+		displayName: 'Tag IDs',
+		name: 'crmTagIds',
+		description:
+			"The FluentCRM tag IDs the contact should have, separated by commas. Leave empty to remove every tag. 'Get CRM Options' lists the IDs.",
+		type: 'string',
+		default: '',
+		placeholder: 'e.g. 18, 19',
+		displayOptions: { show: show(['setCrmTags']) },
+		routing: { send: { type: 'body', property: 'tag_ids', value: ID_LIST } },
+	},
+	{
+		displayName: 'List IDs',
+		name: 'crmListIds',
+		description:
+			"The FluentCRM list IDs the contact should be in, separated by commas. Leave empty to remove every list. 'Get CRM Options' lists the IDs.",
+		type: 'string',
+		default: '',
+		placeholder: 'e.g. 6, 14',
+		displayOptions: { show: show(['setCrmLists']) },
+		routing: { send: { type: 'body', property: 'list_ids', value: ID_LIST } },
 	},
 	{
 		displayName: 'Status',
@@ -399,7 +495,7 @@ export const affiliateFields: INodeProperties[] = [
 		type: 'collection',
 		placeholder: 'Add Filter',
 		default: {},
-		displayOptions: { show: show(['getAll']) },
+		displayOptions: { show: show(['export', 'getAll']) },
 		options: [
 			{
 				displayName: 'Search',

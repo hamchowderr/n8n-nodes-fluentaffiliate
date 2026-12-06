@@ -25,6 +25,30 @@ export const payoutTransactionOperations: INodeProperties = {
 			}),
 		},
 		{
+			name: 'Export',
+			value: 'export',
+			action: 'Export payout transactions',
+			description:
+				"Get a payout's transactions as flat rows for a spreadsheet: affiliate, emails, amount and currency",
+			routing: operationRouting({
+				method: 'GET',
+				path: '/payouts/{payoutId}/transactions-export',
+				rootProperty: 'transactions',
+			}),
+		},
+		{
+			name: 'Export Payout File',
+			value: 'exportPayoutFile',
+			action: 'Export payout file',
+			description:
+				"Get the rows of a PayPal Payouts file for a payout's unpaid transactions, to upload to PayPal by hand. Affiliates without a valid payment email are skipped.",
+			routing: operationRouting({
+				method: 'GET',
+				path: '/payouts/{payoutId}/transactions-export',
+				qs: { format: 'paypal' },
+			}),
+		},
+		{
 			name: 'Get Many',
 			value: 'getAll',
 			action: 'Get many payout transactions',
@@ -72,7 +96,7 @@ const STATUS_OPTIONS = [
 export const payoutTransactionFields: INodeProperties[] = [
 	{
 		...payoutLocator,
-		displayOptions: { show: show(['delete', 'getAll', 'markAllPaid', 'updateStatus']) },
+		displayOptions: { show: show(['delete', 'export', 'exportPayoutFile', 'getAll', 'markAllPaid', 'updateStatus']) },
 	},
 	{ ...transactionLocator, displayOptions: { show: show(['delete', 'updateStatus']) } },
 	{
@@ -92,7 +116,7 @@ export const payoutTransactionFields: INodeProperties[] = [
 		type: 'collection',
 		placeholder: 'Add Filter',
 		default: {},
-		displayOptions: { show: show(['getAll']) },
+		displayOptions: { show: show(['export', 'getAll']) },
 		options: [
 			{
 				displayName: 'Status',
