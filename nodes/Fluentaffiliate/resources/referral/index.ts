@@ -41,6 +41,14 @@ export const referralOperations: INodeProperties = {
 			routing: operationRouting({ method: 'DELETE', path: '/referrals/{referralId}', deleted: true }),
 		},
 		{
+			name: 'Export',
+			value: 'export',
+			action: 'Export referrals',
+			description:
+				'Get up to 5,000 referrals in one call, as flat rows for a spreadsheet, with the affiliate name and email',
+			routing: operationRouting({ method: 'GET', path: '/referrals/export', rootProperty: 'referrals' }),
+		},
+		{
 			name: 'Get',
 			value: 'get',
 			action: 'Get referral',
@@ -181,7 +189,7 @@ export const referralFields: INodeProperties[] = [
 		type: 'collection',
 		placeholder: 'Add Filter',
 		default: {},
-		displayOptions: { show: show(['getAll']) },
+		displayOptions: { show: show(['export', 'getAll']) },
 		options: [
 			{
 				displayName: 'Search',

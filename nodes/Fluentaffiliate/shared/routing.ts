@@ -393,3 +393,20 @@ export function optionalParameterToQuery(name: string, property: string): PreSen
 		};
 	};
 }
+
+/** Routing value: a comma-separated ID list (`3, 12`) sent as an array of numbers. */
+export const ID_LIST =
+	'={{ String($value ?? "").split(",").map(id => Number(id.trim())).filter(id => id > 0) }}';
+
+/** Routing value: sends nothing when the parameter is empty. */
+export const IF_SET = '={{ $value === "" ? undefined : $value }}';
+
+/** Routing value: a boolean parameter sent as FluentAffiliate's 'yes' or 'no'. */
+export const YES_NO = '={{ $value ? "yes" : "no" }}';
+
+/**
+ * Routing value: a JSON parameter sent as an object. Accepts an object from
+ * an expression or JSON text typed in the field.
+ */
+export const JSON_OBJECT =
+	'={{ typeof $value === "string" ? ($value.trim() === "" ? {} : JSON.parse($value)) : $value }}';

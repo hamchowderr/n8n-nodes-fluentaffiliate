@@ -13,6 +13,14 @@ export const visitOperations: INodeProperties = {
 	displayOptions: { show: { resource: ['visit'] } },
 	options: [
 		{
+			name: 'Export',
+			value: 'export',
+			action: 'Export visits',
+			description:
+				'Get up to 5,000 visits in one call, as flat rows for a spreadsheet, with the affiliate name and whether each visit converted',
+			routing: operationRouting({ method: 'GET', path: '/visits/export', rootProperty: 'visits' }),
+		},
+		{
 			name: 'Get Many',
 			value: 'getAll',
 			action: 'Get many visits',
@@ -36,7 +44,7 @@ export const visitFields: INodeProperties[] = [
 		type: 'collection',
 		placeholder: 'Add Filter',
 		default: {},
-		displayOptions: { show: show(['getAll']) },
+		displayOptions: { show: show(['export', 'getAll']) },
 		options: [
 			{
 				displayName: 'Converted',
