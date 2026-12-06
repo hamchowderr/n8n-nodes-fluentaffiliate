@@ -5,6 +5,10 @@ import {
 	affiliateListOutputFields,
 	affiliateOperations,
 } from './resources/affiliate';
+import { emailNotificationFields, emailNotificationOperations } from './resources/emailNotification';
+import { featureFields, featureOperations } from './resources/feature';
+import { lookupFields, lookupOperations } from './resources/lookup';
+import { pageFields, pageOperations } from './resources/page';
 import { payoutFields, payoutOperations } from './resources/payout';
 import {
 	payoutTransactionFields,
@@ -13,6 +17,7 @@ import {
 import { portalFields, portalOperations } from './resources/portal';
 import { referralFields, referralOperations } from './resources/referral';
 import { reportFields, reportOperations } from './resources/report';
+import { settingFields, settingOperations } from './resources/setting';
 import { visitFields, visitOperations } from './resources/visit';
 
 export class Fluentaffiliate implements INodeType {
@@ -26,7 +31,8 @@ export class Fluentaffiliate implements INodeType {
 		group: ['transform'],
 		version: 1,
 		subtitle: '={{$parameter["operation"] + ": " + $parameter["resource"]}}',
-		description: 'Manage affiliates, referrals and payouts, and read visits and reports in FluentAffiliate',
+		description:
+			'Manage affiliates, referrals, payouts and settings, and read visits and reports in FluentAffiliate',
 		defaults: {
 			name: 'FluentAffiliate',
 		},
@@ -51,11 +57,16 @@ export class Fluentaffiliate implements INodeType {
 				noDataExpression: true,
 				options: [
 					{ name: 'Affiliate', value: 'affiliate' },
+					{ name: 'Email Notification', value: 'emailNotification' },
+					{ name: 'Feature', value: 'feature' },
+					{ name: 'Lookup', value: 'lookup' },
 					{ name: 'My Affiliate Account', value: 'portal' },
+					{ name: 'Page', value: 'page' },
 					{ name: 'Payout', value: 'payout' },
 					{ name: 'Payout Transaction', value: 'payoutTransaction' },
 					{ name: 'Referral', value: 'referral' },
 					{ name: 'Report', value: 'report' },
+					{ name: 'Setting', value: 'setting' },
 					{ name: 'Visit', value: 'visit' },
 				],
 				default: 'affiliate',
@@ -63,6 +74,14 @@ export class Fluentaffiliate implements INodeType {
 			affiliateOperations,
 			...affiliateFields,
 			...affiliateListOutputFields,
+			emailNotificationOperations,
+			...emailNotificationFields,
+			featureOperations,
+			...featureFields,
+			lookupOperations,
+			...lookupFields,
+			pageOperations,
+			...pageFields,
 			portalOperations,
 			...portalFields,
 			payoutOperations,
@@ -73,6 +92,8 @@ export class Fluentaffiliate implements INodeType {
 			...referralFields,
 			reportOperations,
 			...reportFields,
+			settingOperations,
+			...settingFields,
 			visitOperations,
 			...visitFields,
 		],

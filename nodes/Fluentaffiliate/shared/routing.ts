@@ -410,3 +410,8 @@ export const YES_NO = '={{ $value ? "yes" : "no" }}';
  */
 export const JSON_OBJECT =
 	'={{ typeof $value === "string" ? ($value.trim() === "" ? {} : JSON.parse($value)) : $value }}';
+
+/** Routing for a JSON parameter sent as an object under `property`. */
+export const jsonBody = (property: string) => ({
+	send: { type: 'body' as const, property, value: JSON_OBJECT },
+});
