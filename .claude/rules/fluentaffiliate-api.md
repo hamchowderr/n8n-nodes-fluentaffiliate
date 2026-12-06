@@ -19,6 +19,12 @@ The facts every request has to respect. Full detail and sources: `docs/research/
   - Update Affiliate Status to the status it already has is a 422 "Affiliate status is already set to this value" (live, 2026-12-05).
   - Creating an affiliate for a user who already is one is a 422 "This user is already an affiliate" (live, 2026-12-05).
   - Process Payout and Validate Payout Config read their fields from a nested `config` object (source 1.8.0 + live, 2026-12-05).
+  - Portal routes (`/portal/*`, My Affiliate Account) are 403 unless the credential's WordPress user is an active affiliate (live, 2026-12-06).
+  - Set CRM Tags / Lists replace the contact's whole set with the IDs sent (source 1.8.0 + live, 2026-12-06).
+  - Update Email Settings replaces the stored option; keys left out fall back to defaults. Update Referral Settings merges with the stored values (source 1.8.0, 2026-12-06).
+  - Update Referral Settings without `referral_variable` saves it as an empty string (`preg_replace` on null), which breaks referral links. The node sends it every time; vendor bug, to report (source 1.8.0 + live, 2026-12-06).
+  - Exports return at most 5,000 flat rows under `affiliates`, `referrals`, `visits` or `transactions` (source 1.8.0, 2026-12-06).
+  - Migration Start is a 422 when FluentAffiliate already has data; Run Next Step is a 422 "Invalid stage" before a Start (live, 2026-12-06). Enable MCP Hub is a 422 when FluentHub is not active (live, 2026-12-06).
   - List timestamps come back as ISO 8601 UTC with an offset (`2026-12-05T19:44:15+00:00`), and record IDs only grow, so the trigger cursor is the newest ID (live, 2026-12-05).
 
 - No workarounds (Chowderr, 2026-12-04): follow each route as documented. No pre-reads to fill required fields, no read-backs to return a record the API doesn't return, no lookups to translate an ID the API takes directly. If the API misbehaves, verify it on the lab against the latest plugin version and its changelog, then report it to WPManageNinja on the plugin's wordpress.org forum.
