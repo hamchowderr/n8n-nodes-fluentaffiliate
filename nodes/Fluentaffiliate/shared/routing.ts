@@ -377,20 +377,27 @@ export function parameterToBody(name: string, property: string): PreSendAction {
  * extracted value, or a plain value) into the query string under `property`,
  * and sends nothing when it is empty.
  */
-export function optionalParameterToQuery(name: string, property: string): PreSendAction {
+export function optionalParameterToQuery(names: string | string[], property: string): PreSendAction {
+	// Several names: the same value at its place in each node version (top level, or in a collection).
+	const candidates = Array.isArray(names) ? names : [names];
 	return async function (
 		this: IExecuteSingleFunctions,
 		requestOptions: IHttpRequestOptions,
 	): Promise<IHttpRequestOptions> {
-		const value = this.getNodeParameter(name, '', { extractValue: true });
-		if (value === '' || value === undefined || value === null) return requestOptions;
-		return {
-			...requestOptions,
-			qs: {
-				...((requestOptions.qs as IDataObject) ?? {}),
-				[property]: decodeURIComponent(await resolveIdParameter.call(this, name)),
-			},
-		};
+		for (const name of candidates) {
+			// Raw read first: extracting a locator that this node version hides throws.
+			const raw = this.getNodeParameter(name, '') as ResourceLocatorValue | string | number | null;
+			const value = typeof raw === 'object' && raw !== null ? raw.value : raw;
+			if (value === '' || value === undefined || value === null) continue;
+			return {
+				...requestOptions,
+				qs: {
+					...((requestOptions.qs as IDataObject) ?? {}),
+					[property]: decodeURIComponent(await resolveIdParameter.call(this, name)),
+				},
+			};
+		}
+		return requestOptions;
 	};
 }
 

@@ -93,8 +93,10 @@ export const portalFields: INodeProperties[] = [
 	{
 		displayName: 'Referral Emails',
 		name: 'portalRefEmail',
-		description: 'Whether to get an email for each new referral',
+		description:
+			'Whether to get an email for each new referral. FluentAffiliate needs this setting on every update.',
 		type: 'boolean',
+		required: true,
 		default: true,
 		displayOptions: { show: show(['updateSettings']) },
 		routing: {
