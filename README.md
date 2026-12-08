@@ -204,6 +204,7 @@ SetEnvIf Authorization "(.*)" HTTP_AUTHORIZATION=$1
 
 - n8n 2.46.1 or later. Tested on n8n 2.50.6.
 - Built against the FluentAffiliate 1.8 REST API (`fluent-affiliate/v2`), free plugin.
+- Node version 1.1 (package 0.3.0) puts optional fields in **Options**, **Filters**, **Additional Fields** or **Update Fields**. Workflows saved with an earlier package keep version 1 and work unchanged.
 
 ---
 

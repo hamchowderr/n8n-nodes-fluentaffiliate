@@ -108,7 +108,7 @@ export const payoutOperations: INodeProperties = {
 				path: '/payouts/{payoutId}/referrals',
 				rootProperty: 'referrals.data',
 				simplifyFields: REFERRAL_SIMPLE_FIELDS,
-				preSend: [optionalParameterToQuery('affiliateId', 'affiliate_id')],
+				preSend: [optionalParameterToQuery(['affiliateId', 'payoutReferralFilters.affiliateId'], 'affiliate_id')],
 			}),
 		},
 		{
