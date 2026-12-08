@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.3.0 (2026-12-08)
+
+Changes asked for by n8n's verification review.
+
+- New node version 1.1: optional fields now sit in a collection (Options, Filters, Additional Fields or Update Fields) instead of at the top of the form. Workflows saved with an earlier version keep node version 1 and work as before.
+- Version 1.1 adds Return All and Limit to every list FluentAffiliate returns in one response (exports, lookups, pages, features, email notifications, integrations, CRM and product options).
+- My Affiliate Account › Update Settings: Referral Emails is marked required, because FluentAffiliate needs it on every update.
+
 ## 0.2.0 (2026-12-06)
 
 The node now covers every route of the free FluentAffiliate REST API (74 operations).
